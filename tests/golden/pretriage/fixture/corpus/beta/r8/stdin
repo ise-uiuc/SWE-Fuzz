@@ -1,0 +1,1 @@
+module s; reg [1:0] m [0:1]; initial m[5] = 0; endmodule

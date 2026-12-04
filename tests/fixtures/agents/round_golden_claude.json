@@ -1,0 +1,80 @@
+{
+ "note": "a recorded Claude Code round: the session command the sandbox runs, the task replaced by <TASK>; the session settings; the round's budget environment",
+ "argv": [
+  "<R>/work/<T>/repo/.venv/bin/python",
+  "<R>/swefuzz/agents/budget.py",
+  "run",
+  "--wall",
+  "7200",
+  "--marker",
+  "/tmp/swefuzz-round-cap.json",
+  "--",
+  "/usr/local/bin/claude",
+  "-p",
+  "<TASK>",
+  "--model",
+  "claude-opus-5-5",
+  "--effort",
+  "high",
+  "--max-turns",
+  "400",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--tools",
+  "Bash,Read,Write,Edit,Glob,Grep",
+  "--disallowed-tools",
+  "WebFetch,WebSearch,Task,Agent",
+  "--disable-slash-commands",
+  "--settings",
+  "<R>/.cache/swefuzz/run.XXXXXX/claude_settings.json",
+  "--dangerously-skip-permissions"
+ ],
+ "settings": {
+  "hooks": {
+   "PreToolUse": [
+    {
+     "matcher": "*",
+     "hooks": [
+      {
+       "type": "command",
+       "command": "<R>/work/<T>/repo/.venv/bin/python <R>/swefuzz/agents/budget.py hook --cap",
+       "timeout": 30
+      }
+     ]
+    }
+   ],
+   "PostToolUse": [
+    {
+     "matcher": "*",
+     "hooks": [
+      {
+       "type": "command",
+       "command": "<R>/work/<T>/repo/.venv/bin/python <R>/swefuzz/agents/budget.py hook --cap",
+       "timeout": 30
+      }
+     ]
+    }
+   ],
+   "PostToolUseFailure": [
+    {
+     "matcher": "*",
+     "hooks": [
+      {
+       "type": "command",
+       "command": "<R>/work/<T>/repo/.venv/bin/python <R>/swefuzz/agents/budget.py hook --cap",
+       "timeout": 30
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "env": [
+  "SWEFUZZ_CMD_TIMEOUT_S=600",
+  "SWEFUZZ_MAX_CALLS=100",
+  "BASH_DEFAULT_TIMEOUT_MS=600000",
+  "BASH_MAX_TIMEOUT_MS=600000",
+  "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1"
+ ]
+}

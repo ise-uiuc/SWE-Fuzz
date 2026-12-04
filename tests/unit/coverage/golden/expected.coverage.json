@@ -1,0 +1,329 @@
+{
+ "meta": {
+  "format": "coverage.py-compatible",
+  "source": "gcovr"
+ },
+ "files": {
+  "lib/nested/classify.c": {
+   "executed_lines": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "missing_lines": [],
+   "excluded_lines": [],
+   "executed_branches": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "missing_branches": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "gcov_functions": [
+    [
+     "classify",
+     1,
+     4
+    ]
+   ],
+   "summary": {
+    "covered_lines": 4,
+    "num_statements": 4,
+    "missing_lines": 0,
+    "excluded_lines": 0,
+    "covered_branches": 4,
+    "num_branches": 6,
+    "missing_branches": 2,
+    "branch_instances": 6,
+    "percent_covered": 100.0
+   }
+  },
+  "lib/shout.cc": {
+   "executed_lines": [
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    21
+   ],
+   "missing_lines": [
+    19,
+    20
+   ],
+   "excluded_lines": [],
+   "executed_branches": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     17,
+     1
+    ]
+   ],
+   "missing_branches": [
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     18,
+     1
+    ]
+   ],
+   "gcov_functions": [
+    [
+     "int pick<double>(double, double)",
+     4,
+     6
+    ],
+    [
+     "int pick<int>(int, int)",
+     4,
+     6
+    ],
+    [
+     "check(char const*)",
+     8,
+     10
+    ],
+    [
+     "shout",
+     12,
+     21
+    ]
+   ],
+   "summary": {
+    "covered_lines": 13,
+    "num_statements": 15,
+    "missing_lines": 2,
+    "excluded_lines": 0,
+    "covered_branches": 8,
+    "num_branches": 14,
+    "missing_branches": 6,
+    "branch_instances": 18,
+    "percent_covered": 86.66666666666667
+   }
+  },
+  "src/main.c": {
+   "executed_lines": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    24,
+    25
+   ],
+   "missing_lines": [
+    6
+   ],
+   "excluded_lines": [],
+   "executed_branches": [
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     16,
+     1
+    ],
+    [
+     17,
+     1
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     18,
+     1
+    ],
+    [
+     18,
+     2
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     24,
+     1
+    ]
+   ],
+   "missing_branches": [
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     17,
+     0
+    ]
+   ],
+   "gcov_functions": [
+    [
+     "never",
+     6,
+     6
+    ],
+    [
+     "sum",
+     7,
+     12
+    ],
+    [
+     "main",
+     14,
+     25
+    ]
+   ],
+   "summary": {
+    "covered_lines": 16,
+    "num_statements": 17,
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "covered_branches": 18,
+    "num_branches": 21,
+    "missing_branches": 3,
+    "branch_instances": 21,
+    "percent_covered": 94.11764705882354
+   }
+  }
+ },
+ "totals": {
+  "covered_lines": 33,
+  "num_statements": 36,
+  "covered_branches": 30,
+  "num_branches": 41,
+  "missing_lines": 3,
+  "missing_branches": 11,
+  "excluded_lines": 0,
+  "percent_covered": 91.66666666666667
+ }
+}

@@ -1,0 +1,209 @@
+## no --allow-missing
+pretriage: 1 of 10 failures have no input file; 1 clusters have a representative or more than 1% of their failures without one (they would be classified without their inputs), e.g. 'INTERNAL: broken link @ V3Ast.cpp': 1 of 1. List: $T/w/missing_inputs.txt. Restore them from the run's call records, or run with --allow-missing anyway
+rc=1
+### missing_inputs.txt
+$T/p/corpus/alpha/r7
+## --allow-missing
+rc=0
+PRETRIAGE_RESULT clusters=8 likely_valid=5 intrinsic_ok=0 unsure=3 (queued families) all_clusters=8 invalid=0 known=0 queue=$T/w/queue missing_inputs=1
+### missing_inputs.txt
+$T/p/corpus/alpha/r7
+### queue/SUMMARY.md
+# Pretriage: results.jsonl
+
+Generated @DAY@ by `swefuzz bugs` (pretriage) in @MIN@ min (1 parallel jobs). 11 replayed calls, 10 failures, 9 replay signatures -> 8 clusters, 8 queued for triage.
+
+- results: `$T/p/results.jsonl`
+- oracle: `$T/bh/llvm-main/build/bin/llc`; 23.1.2: `not run`
+- known signatures: not used (--no-known)
+- **missing inputs: 1 failures have no input file** (`missing_inputs.txt` in the workdir; run with --allow-missing): their clusters were judged without those inputs; restore them from the run's call records and rerun before trusting the classes
+
+## Counts
+
+| class | clusters | queued families | failures |
+|---|---|---|---|
+| likely valid | 5 | 5 | 6 |
+| target intrinsic with its feature | 0 | - | 0 |
+| unsure | 3 | 3 | 4 |
+| invalid input | 0 | - | 0 |
+| known | 0 | - | 0 |
+
+## Queue (ranked)
+
+Order: likely valid generic IR, then target intrinsics with their feature, then unsure (by reason). Within a class: severity (crash > assert/unreachable > internal LLVM ERROR > verifier), 23.1.2 compiles it (ok23), failures, distinct tests and inputs; clusters that need a hidden option go down. 23.1.2 column = release build verdicts per record from the replay's release records (ok_rel / same_rel / fail_rel).
+
+| # | dir | class | kind | message / node | n | inputs | tests | release | options | features | reduced |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `001-crash-v3const-visit` | valid | CRASH | CRASH(rc=-N): V3Const::visit | 1 | 1 | 1 | - (fail_rel:1) | public | - | - |
+| 2 | `002-asan-asan-heap-use-after-free-v3simulate-vi` | valid | ASAN | ASAN heap-use-after-free: V3Simulate::visit | 1 | 1 | 1 | - | public | - | - |
+| 3 | `003-assert-w-n-v3width-cpp` | valid | ASSERT | ASSERT: w != N @ V3Width.cpp | 2 | 2 | 2 | - (ok_rel:1,same_rel:1) | public | - | - |
+| 4 | `004-internal-internal-broken-link-v3ast-cpp` | valid | INTERNAL | INTERNAL: broken link @ V3Ast.cpp | 1 | 0 | 1 | - | public | - | - |
+| 5 | `005-uncaught-uncaught-std-out-of-range-vector-m-r` | valid | UNCAUGHT | UNCAUGHT std::out_of_range: vector::_M_range_check | 1 | 1 | 1 | - | public | - | - |
+| 6 | `006-timeout-timeout` | unsure: timeout | TIMEOUT | TIMEOUT | 1 | 1 | 1 | - | public | - | - |
+| 7 | `007-diag-error-c-v-n-syntax-error-unexpected` | unsure: diag | DIAG | DIAG(rc=N): %Error: c.v:N: syntax error, unexpected 'foo' | 2 | 2 | 1 | - | public | - | - |
+| 8 | `008-diag-error-invalid-option-versio` | unsure: diag | DIAG | DIAG(rc=N): %Error: Invalid option: --versio | 1 | 1 | 1 | - | public | - | - |
+
+n = failures in the cluster plus its similar clusters (same message head, class and reason, same input shape once intrinsic names, types and constants are abstracted); each queue dir's meta.json lists them under `members` with their own representatives.
+
+## Invalid input (not queued): 0 clusters, 0 failures
+
+| reason | clusters | failures | largest clusters (failures) |
+|---|---|---|---|
+
+## Known (not queued): 0 clusters, 0 failures
+
+| reason | clusters | failures | largest clusters (failures) |
+|---|---|---|---|
+
+## Rules
+
+- Invalid: IR parse or verifier errors that `opt -passes=verify` of the oracle build also reports for the input with llc's triple and data layout (otherwise unsure: diag, e.g. backend inline-asm errors on valid IR), missing input files, unknown options, a target intrinsic named in the failure whose feature expression (clang builtin `Features`, or the maintained prefix map) is not enabled by -mtriple/-mcpu/-mattr and the IR's target-cpu/target-features (union over functions), and (feature-missing-indirect) inputs that call such an intrinsic when the failure is in target lowering (Cannot select, X86ISD node, intrinsic in the message).
+- Unsure (queued, lower): MIR inputs, intrinsics or CPUs not in the table, crashes after an earlier error, intrinsics without their feature elsewhere in the input (failure looks generic), pass-pipeline options, clean fatal errors, timeouts, diagnostics without a crash.
+- Known: first row of the `--known` table whose pattern / argv / input regexes all match; the input regex sees only the failing function and its callees (invalid evidence wins over a known match).
+- Batches for triage subagents: `batch-01.md`, `batch-02.md`, `batch-03.md`. The session agent launches them (one subagent per batch file); this script never starts an agent.
+### queue/clusters.jsonl
+{"class": "valid", "reason": "generic", "why": "", "kind": "CRASH", "sig": "CRASH(rc=-N): V3Const::visit", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_div", 1]], "base23_tsv": {"fail_rel": 1}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["CRASH(rc=-11): V3Const::visit", 1]], "known": null, "feature": null, "score": 50.8, "fam_n": 1, "dir": "001-crash-v3const-visit", "rank": 1, "repro": "repro.ll", "key": ["CRASH(rc=-N): V3Const::visit", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/beta/r3", "input": "$T/p/corpus/beta/r3/c.v", "size": 43, "opts": ["--cc"], "test": "tests/test_b.py::test_div", "rc": -11, "sig": "CRASH(rc=-11): V3Const::visit"}]}
+{"class": "valid", "reason": "generic", "why": "", "kind": "ASAN", "sig": "ASAN heap-use-after-free: V3Simulate::visit", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_final", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["ASAN heap-use-after-free: V3Simulate::visit", 1]], "known": null, "feature": null, "score": 50.8, "fam_n": 1, "dir": "002-asan-asan-heap-use-after-free-v3simulate-vi", "rank": 2, "repro": "repro.ll", "key": ["ASAN heap-use-after-free: V3Simulate::visit", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/beta/r10", "input": "$T/p/corpus/beta/r10/u.v", "size": 35, "opts": ["--binary"], "test": "tests/test_b.py::test_final", "rc": 1, "sig": "ASAN heap-use-after-free: V3Simulate::visit"}]}
+{"class": "valid", "reason": "generic", "why": "", "kind": "ASSERT", "sig": "ASSERT: w != N @ V3Width.cpp", "detail": "", "variants": [["", 2]], "msg": "", "site": "", "pass": "", "n": 2, "inputs": 2, "optsets": 2, "suites": {"alpha": 2}, "tests": [["tests/test_a.py::test_one", 1], ["tests/test_a.py::test_two", 1]], "base23_tsv": {"ok_rel": 1, "same_rel": 1}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 2}, "orig_sigs": [["ASSERT: w != 0 @ V3Width.cpp", 2]], "known": null, "feature": null, "score": 45.2, "fam_n": 2, "dir": "003-assert-w-n-v3width-cpp", "rank": 3, "repro": "repro.ll", "key": ["ASSERT: w != N @ V3Width.cpp", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/alpha/r1", "input": "$T/p/corpus/alpha/r1/a.v", "size": 43, "opts": ["--lint-only"], "test": "tests/test_a.py::test_one", "rc": -6, "sig": "ASSERT: w != 0 @ V3Width.cpp"}, {"rec": "$T/p/corpus/alpha/r2", "input": "$T/p/corpus/alpha/r2/b.v", "size": 71, "opts": ["--lint-only", "-Wall"], "test": "tests/test_a.py::test_two", "rc": -6, "sig": "ASSERT: w != 0 @ V3Width.cpp"}]}
+{"class": "valid", "reason": "generic", "why": "", "kind": "INTERNAL", "sig": "INTERNAL: broken link @ V3Ast.cpp", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 0, "optsets": 1, "suites": {"alpha": 1}, "tests": [["tests/test_a.py::test_gone", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["INTERNAL: broken link @ V3Ast.cpp", 1]], "known": null, "feature": null, "missing_inputs": 1, "score": 40.5, "fam_n": 1, "dir": "004-internal-internal-broken-link-v3ast-cpp", "rank": 4, "repro": "repro.ll", "key": ["INTERNAL: broken link @ V3Ast.cpp", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/alpha/r7", "input": "$T/p/corpus/alpha/r7/gone.v", "size": 1099511627776, "opts": ["--cc"], "test": "tests/test_a.py::test_gone", "rc": -6, "sig": "INTERNAL: broken link @ V3Ast.cpp"}]}
+{"class": "valid", "reason": "generic", "why": "", "kind": "UNCAUGHT", "sig": "UNCAUGHT std::out_of_range: vector::_M_range_check", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["(in-session call)", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["UNCAUGHT std::out_of_range: vector::_M_range_check", 1]], "known": null, "feature": null, "score": 30.8, "fam_n": 1, "dir": "005-uncaught-uncaught-std-out-of-range-vector-m-r", "rank": 5, "repro": "repro.ll", "key": ["UNCAUGHT std::out_of_range: vector::_M_range_check", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/beta/r8", "input": "$T/p/corpus/beta/r8/stdin", "size": 57, "opts": [], "test": "", "rc": -6, "sig": "UNCAUGHT std::out_of_range: vector::_M_range_check"}]}
+{"class": "unsure", "reason": "timeout", "why": "timeout", "kind": "TIMEOUT", "sig": "TIMEOUT", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_loop", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["TIMEOUT", 1]], "known": null, "feature": null, "score": 20.8, "fam_n": 1, "dir": "006-timeout-timeout", "rank": 6, "repro": "repro.ll", "key": ["TIMEOUT", "", "unsure", "timeout", ""], "reps": [{"rec": "$T/p/corpus/beta/r5", "input": "$T/p/corpus/beta/r5/loop.v", "size": 43, "opts": ["--timing"], "test": "tests/test_b.py::test_loop", "rc": "timeout", "sig": "TIMEOUT"}]}
+{"class": "unsure", "reason": "diag", "why": "non-zero exit without a crash signature (usually an intended error)", "kind": "DIAG", "sig": "DIAG(rc=N): %Error: c.v:N: syntax error, unexpected 'foo'", "detail": "", "variants": [["", 2]], "msg": "", "site": "", "pass": "", "n": 2, "inputs": 2, "optsets": 1, "suites": {"beta": 2}, "tests": [["tests/test_b.py::test_parse", 2]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 2}, "orig_sigs": [["DIAG(rc=1): %Error: c.v:N: syntax error, unexpected 'foo'", 1], ["DIAG(rc=1): %Error: c.v:N: syntax error, unexpected 'bar'", 1]], "known": null, "feature": null, "score": 1.7, "fam_n": 2, "dir": "007-diag-error-c-v-n-syntax-error-unexpected", "rank": 7, "repro": "repro.ll", "key": ["DIAG: %Error: c.v:N: syntax error, unexpected 'X'", "", "unsure", "diag", ""], "reps": [{"rec": "$T/p/corpus/beta/r4", "input": "$T/p/corpus/beta/r4/c.v", "size": 23, "opts": ["--lint-only"], "test": "tests/test_b.py::test_parse", "rc": 1, "sig": "DIAG(rc=1): %Error: c.v:N: syntax error, unexpected 'foo'"}]}
+{"class": "unsure", "reason": "diag", "why": "non-zero exit without a crash signature (usually an intended error)", "kind": "DIAG", "sig": "DIAG(rc=N): %Error: Invalid option: --versio", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_cli", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"none": 1}, "orig_sigs": [["DIAG(rc=2): %Error: Invalid option: --versio", 1]], "known": null, "feature": null, "score": 0.8, "fam_n": 1, "dir": "008-diag-error-invalid-option-versio", "rank": 8, "repro": "repro.in", "key": ["DIAG: %Error: Invalid option: --versio", "", "unsure", "diag", ""], "reps": [{"rec": "$T/p/corpus/beta/r9", "input": null, "size": 1099511627776, "opts": ["--versio"], "test": "tests/test_b.py::test_cli", "rc": 2, "sig": "DIAG(rc=2): %Error: Invalid option: --versio"}]}
+### queue/batch-01.md
+Context: Pretriage batch 1 of 3 (@DAY@). Replay results: `$T/p/results.jsonl` (11 calls, 10 failures); queue: `$T/w/queue` (SUMMARY.md has the full ranking). Oracle: `$T/bh/llvm-main/build/bin/llc` (LLVM main + assertions, replayed with `-verify-machineinstrs`). Each cluster below has a queue dir with `repro.*` (original input of the smallest representative), `repro.reduced.ll` when auto-reduction worked, `cmd.txt`, `err.txt` and `meta.json` (all representatives, record dirs, tests, 23.1.2 verdicts, feature check, invalid/known evidence).
+
+| # | queue dir | class / reason | kind | message | node / detail | n | 23.1.2 | features | reduced |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `$T/w/queue/001-crash-v3const-visit` | valid / generic | CRASH | CRASH(rc=-N): V3Const::visit |  | 1 | - (fail_rel:1) | - | - |
+| 2 | `$T/w/queue/002-asan-asan-heap-use-after-free-v3simulate-vi` | valid / generic | ASAN | ASAN heap-use-after-free: V3Simulate::visit |  | 1 | - | - | - |
+| 3 | `$T/w/queue/003-assert-w-n-v3width-cpp` | valid / generic | ASSERT | ASSERT: w != N @ V3Width.cpp |  | 2 | - (ok_rel:1,same_rel:1) | - | - |
+
+Write to $T/w/queue/<queue dir>/triage; oracle $T/bh/llvm-main/build/bin/llc.
+### queue/batch-02.md
+Context: Pretriage batch 2 of 3 (@DAY@). Replay results: `$T/p/results.jsonl` (11 calls, 10 failures); queue: `$T/w/queue` (SUMMARY.md has the full ranking). Oracle: `$T/bh/llvm-main/build/bin/llc` (LLVM main + assertions, replayed with `-verify-machineinstrs`). Each cluster below has a queue dir with `repro.*` (original input of the smallest representative), `repro.reduced.ll` when auto-reduction worked, `cmd.txt`, `err.txt` and `meta.json` (all representatives, record dirs, tests, 23.1.2 verdicts, feature check, invalid/known evidence).
+
+| # | queue dir | class / reason | kind | message | node / detail | n | 23.1.2 | features | reduced |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | `$T/w/queue/004-internal-internal-broken-link-v3ast-cpp` | valid / generic | INTERNAL | INTERNAL: broken link @ V3Ast.cpp |  | 1 | - | - | - |
+| 5 | `$T/w/queue/005-uncaught-uncaught-std-out-of-range-vector-m-r` | valid / generic | UNCAUGHT | UNCAUGHT std::out_of_range: vector::_M_range_check |  | 1 | - | - | - |
+| 6 | `$T/w/queue/006-timeout-timeout` | unsure / timeout | TIMEOUT | TIMEOUT |  | 1 | - | - | - |
+
+Write to $T/w/queue/<queue dir>/triage; oracle $T/bh/llvm-main/build/bin/llc.
+### queue/batch-03.md
+Context: Pretriage batch 3 of 3 (@DAY@). Replay results: `$T/p/results.jsonl` (11 calls, 10 failures); queue: `$T/w/queue` (SUMMARY.md has the full ranking). Oracle: `$T/bh/llvm-main/build/bin/llc` (LLVM main + assertions, replayed with `-verify-machineinstrs`). Each cluster below has a queue dir with `repro.*` (original input of the smallest representative), `repro.reduced.ll` when auto-reduction worked, `cmd.txt`, `err.txt` and `meta.json` (all representatives, record dirs, tests, 23.1.2 verdicts, feature check, invalid/known evidence).
+
+| # | queue dir | class / reason | kind | message | node / detail | n | 23.1.2 | features | reduced |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | `$T/w/queue/007-diag-error-c-v-n-syntax-error-unexpected` | unsure / diag | DIAG | DIAG(rc=N): %Error: c.v:N: syntax error, unexpected 'foo' |  | 2 | - | - | - |
+| 8 | `$T/w/queue/008-diag-error-invalid-option-versio` | unsure / diag | DIAG | DIAG(rc=N): %Error: Invalid option: --versio |  | 1 | - | - | - |
+
+Write to $T/w/queue/<queue dir>/triage; oracle $T/bh/llvm-main/build/bin/llc.
+### queue/001-crash-v3const-visit: cmd.txt err.txt meta.json repro.ll 
+{"class": "valid", "reason": "generic", "why": "", "kind": "CRASH", "sig": "CRASH(rc=-N): V3Const::visit", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_div", 1]], "base23_tsv": {"fail_rel": 1}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["CRASH(rc=-11): V3Const::visit", 1]], "known": null, "feature": null, "score": 50.8, "fam_n": 1, "dir": "001-crash-v3const-visit", "rank": 1, "repro": "repro.ll", "key": ["CRASH(rc=-N): V3Const::visit", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/beta/r3", "input": "$T/p/corpus/beta/r3/c.v", "size": 43, "opts": ["--cc"], "test": "tests/test_b.py::test_div", "rc": -11, "sig": "CRASH(rc=-11): V3Const::visit"}]}
+### queue/001-crash-v3const-visit/cmd.txt
+# run in $T/w/queue/001-crash-v3const-visit; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/beta/r3  (test: tests/test_b.py::test_div)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --cc repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --cc repro.ll -o /dev/null -verify-machineinstrs
+### queue/001-crash-v3const-visit/err.txt
+Segmentation fault
+
+Stack dump:
+0.	Program arguments: tool --cc c.v
+1.	V3Const::visit
+...
+### queue/002-asan-asan-heap-use-after-free-v3simulate-vi: cmd.txt err.txt meta.json repro.ll 
+{"class": "valid", "reason": "generic", "why": "", "kind": "ASAN", "sig": "ASAN heap-use-after-free: V3Simulate::visit", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_final", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["ASAN heap-use-after-free: V3Simulate::visit", 1]], "known": null, "feature": null, "score": 50.8, "fam_n": 1, "dir": "002-asan-asan-heap-use-after-free-v3simulate-vi", "rank": 2, "repro": "repro.ll", "key": ["ASAN heap-use-after-free: V3Simulate::visit", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/beta/r10", "input": "$T/p/corpus/beta/r10/u.v", "size": 35, "opts": ["--binary"], "test": "tests/test_b.py::test_final", "rc": 1, "sig": "ASAN heap-use-after-free: V3Simulate::visit"}]}
+### queue/002-asan-asan-heap-use-after-free-v3simulate-vi/cmd.txt
+# run in $T/w/queue/002-asan-asan-heap-use-after-free-v3simulate-vi; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/beta/r10  (test: tests/test_b.py::test_final)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --binary repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --binary repro.ll -o /dev/null -verify-machineinstrs
+### queue/002-asan-asan-heap-use-after-free-v3simulate-vi/err.txt
+==1==ERROR: AddressSanitizer: heap-use-after-free on address 0x602000000010
+    #0 0x4f00 in V3Simulate::visit V3Simulate.cpp:77:3
+### queue/003-assert-w-n-v3width-cpp: cmd.txt err.txt meta.json repro.ll 
+{"class": "valid", "reason": "generic", "why": "", "kind": "ASSERT", "sig": "ASSERT: w != N @ V3Width.cpp", "detail": "", "variants": [["", 2]], "msg": "", "site": "", "pass": "", "n": 2, "inputs": 2, "optsets": 2, "suites": {"alpha": 2}, "tests": [["tests/test_a.py::test_one", 1], ["tests/test_a.py::test_two", 1]], "base23_tsv": {"ok_rel": 1, "same_rel": 1}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 2}, "orig_sigs": [["ASSERT: w != 0 @ V3Width.cpp", 2]], "known": null, "feature": null, "score": 45.2, "fam_n": 2, "dir": "003-assert-w-n-v3width-cpp", "rank": 3, "repro": "repro.ll", "key": ["ASSERT: w != N @ V3Width.cpp", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/alpha/r1", "input": "$T/p/corpus/alpha/r1/a.v", "size": 43, "opts": ["--lint-only"], "test": "tests/test_a.py::test_one", "rc": -6, "sig": "ASSERT: w != 0 @ V3Width.cpp"}, {"rec": "$T/p/corpus/alpha/r2", "input": "$T/p/corpus/alpha/r2/b.v", "size": 71, "opts": ["--lint-only", "-Wall"], "test": "tests/test_a.py::test_two", "rc": -6, "sig": "ASSERT: w != 0 @ V3Width.cpp"}]}
+### queue/003-assert-w-n-v3width-cpp/cmd.txt
+# run in $T/w/queue/003-assert-w-n-v3width-cpp; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/alpha/r1  (test: tests/test_a.py::test_one)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --lint-only repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --lint-only repro.ll -o /dev/null -verify-machineinstrs
+# representative 2: $T/p/corpus/alpha/r2/b.v  opts: --lint-only -Wall
+### queue/003-assert-w-n-v3width-cpp/err.txt
+tool: src/V3Width.cpp:120: void V3Width::visit(AstNode*): Assertion `w != 0' failed.
+### queue/004-internal-internal-broken-link-v3ast-cpp: cmd.txt err.txt meta.json 
+{"class": "valid", "reason": "generic", "why": "", "kind": "INTERNAL", "sig": "INTERNAL: broken link @ V3Ast.cpp", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 0, "optsets": 1, "suites": {"alpha": 1}, "tests": [["tests/test_a.py::test_gone", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["INTERNAL: broken link @ V3Ast.cpp", 1]], "known": null, "feature": null, "missing_inputs": 1, "score": 40.5, "fam_n": 1, "dir": "004-internal-internal-broken-link-v3ast-cpp", "rank": 4, "repro": "repro.ll", "key": ["INTERNAL: broken link @ V3Ast.cpp", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/alpha/r7", "input": "$T/p/corpus/alpha/r7/gone.v", "size": 1099511627776, "opts": ["--cc"], "test": "tests/test_a.py::test_gone", "rc": -6, "sig": "INTERNAL: broken link @ V3Ast.cpp"}]}
+### queue/004-internal-internal-broken-link-v3ast-cpp/cmd.txt
+# run in $T/w/queue/004-internal-internal-broken-link-v3ast-cpp; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/alpha/r7  (test: tests/test_a.py::test_gone)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --cc repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --cc repro.ll -o /dev/null -verify-machineinstrs
+### queue/004-internal-internal-broken-link-v3ast-cpp/err.txt
+%Error: Internal Error: V3Ast.cpp:900: broken link
+### queue/005-uncaught-uncaught-std-out-of-range-vector-m-r: cmd.txt err.txt meta.json repro.ll 
+{"class": "valid", "reason": "generic", "why": "", "kind": "UNCAUGHT", "sig": "UNCAUGHT std::out_of_range: vector::_M_range_check", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["(in-session call)", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["UNCAUGHT std::out_of_range: vector::_M_range_check", 1]], "known": null, "feature": null, "score": 30.8, "fam_n": 1, "dir": "005-uncaught-uncaught-std-out-of-range-vector-m-r", "rank": 5, "repro": "repro.ll", "key": ["UNCAUGHT std::out_of_range: vector::_M_range_check", "", "valid", "", ""], "reps": [{"rec": "$T/p/corpus/beta/r8", "input": "$T/p/corpus/beta/r8/stdin", "size": 57, "opts": [], "test": "", "rc": -6, "sig": "UNCAUGHT std::out_of_range: vector::_M_range_check"}]}
+### queue/005-uncaught-uncaught-std-out-of-range-vector-m-r/cmd.txt
+# run in $T/w/queue/005-uncaught-uncaught-std-out-of-range-vector-m-r; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/beta/r8  (test: in-session call)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc  repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC  repro.ll -o /dev/null -verify-machineinstrs
+### queue/005-uncaught-uncaught-std-out-of-range-vector-m-r/err.txt
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  vector::_M_range_check
+### queue/006-timeout-timeout: cmd.txt err.txt meta.json repro.ll 
+{"class": "unsure", "reason": "timeout", "why": "timeout", "kind": "TIMEOUT", "sig": "TIMEOUT", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_loop", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 1}, "orig_sigs": [["TIMEOUT", 1]], "known": null, "feature": null, "score": 20.8, "fam_n": 1, "dir": "006-timeout-timeout", "rank": 6, "repro": "repro.ll", "key": ["TIMEOUT", "", "unsure", "timeout", ""], "reps": [{"rec": "$T/p/corpus/beta/r5", "input": "$T/p/corpus/beta/r5/loop.v", "size": 43, "opts": ["--timing"], "test": "tests/test_b.py::test_loop", "rc": "timeout", "sig": "TIMEOUT"}]}
+### queue/006-timeout-timeout/cmd.txt
+# run in $T/w/queue/006-timeout-timeout; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/beta/r5  (test: tests/test_b.py::test_loop)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --timing repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --timing repro.ll -o /dev/null -verify-machineinstrs
+### queue/006-timeout-timeout/err.txt
+
+### queue/007-diag-error-c-v-n-syntax-error-unexpected: cmd.txt err.txt meta.json repro.ll 
+{"class": "unsure", "reason": "diag", "why": "non-zero exit without a crash signature (usually an intended error)", "kind": "DIAG", "sig": "DIAG(rc=N): %Error: c.v:N: syntax error, unexpected 'foo'", "detail": "", "variants": [["", 2]], "msg": "", "site": "", "pass": "", "n": 2, "inputs": 2, "optsets": 1, "suites": {"beta": 2}, "tests": [["tests/test_b.py::test_parse", 2]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"ll": 2}, "orig_sigs": [["DIAG(rc=1): %Error: c.v:N: syntax error, unexpected 'foo'", 1], ["DIAG(rc=1): %Error: c.v:N: syntax error, unexpected 'bar'", 1]], "known": null, "feature": null, "score": 1.7, "fam_n": 2, "dir": "007-diag-error-c-v-n-syntax-error-unexpected", "rank": 7, "repro": "repro.ll", "key": ["DIAG: %Error: c.v:N: syntax error, unexpected 'X'", "", "unsure", "diag", ""], "reps": [{"rec": "$T/p/corpus/beta/r4", "input": "$T/p/corpus/beta/r4/c.v", "size": 23, "opts": ["--lint-only"], "test": "tests/test_b.py::test_parse", "rc": 1, "sig": "DIAG(rc=1): %Error: c.v:N: syntax error, unexpected 'foo'"}]}
+### queue/007-diag-error-c-v-n-syntax-error-unexpected/cmd.txt
+# run in $T/w/queue/007-diag-error-c-v-n-syntax-error-unexpected; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/beta/r4  (test: tests/test_b.py::test_parse)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --lint-only repro.ll -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --lint-only repro.ll -o /dev/null -verify-machineinstrs
+### queue/007-diag-error-c-v-n-syntax-error-unexpected/err.txt
+%Error: c.v:1: syntax error, unexpected 'foo'
+### queue/008-diag-error-invalid-option-versio: cmd.txt err.txt meta.json 
+{"class": "unsure", "reason": "diag", "why": "non-zero exit without a crash signature (usually an intended error)", "kind": "DIAG", "sig": "DIAG(rc=N): %Error: Invalid option: --versio", "detail": "", "variants": [["", 1]], "msg": "", "site": "", "pass": "", "n": 1, "inputs": 1, "optsets": 1, "suites": {"beta": 1}, "tests": [["tests/test_b.py::test_cli", 1]], "base23_tsv": {}, "hidden_opts": [], "all_hidden": false, "input_kinds": {"none": 1}, "orig_sigs": [["DIAG(rc=2): %Error: Invalid option: --versio", 1]], "known": null, "feature": null, "score": 0.8, "fam_n": 1, "dir": "008-diag-error-invalid-option-versio", "rank": 8, "repro": "repro.in", "key": ["DIAG: %Error: Invalid option: --versio", "", "unsure", "diag", ""], "reps": [{"rec": "$T/p/corpus/beta/r9", "input": null, "size": 1099511627776, "opts": ["--versio"], "test": "tests/test_b.py::test_cli", "rc": 2, "sig": "DIAG(rc=2): %Error: Invalid option: --versio"}]}
+### queue/008-diag-error-invalid-option-versio/cmd.txt
+# run in $T/w/queue/008-diag-error-invalid-option-versio; `ulimit -c 1` first on hosts with a pipe core_pattern (apport stalls each crash 1-10 s)
+# record: $T/p/corpus/beta/r9  (test: tests/test_b.py::test_cli)
+# oracle (main + assertions), as replayed:
+$T/bh/llvm-main/build/bin/llc --versio repro.in -o /dev/null -verify-machineinstrs
+# plain 23.1.2 (BASE_LLC), with the oracle's verifier:
+$BASE_LLC --versio repro.in -o /dev/null -verify-machineinstrs
+### queue/008-diag-error-invalid-option-versio/err.txt
+%Error: Invalid option: --versio
+## --known (target tool)
+rc=0
+PRETRIAGE_RESULT clusters=7 likely_valid=5 intrinsic_ok=0 unsure=2 (queued families) all_clusters=9 invalid=0 known=2 queue=$T/w/queue missing_inputs=1
+- known signatures: `$T/p/known.tsv` (2 rows for tool)
+## Known (not queued): 2 clusters, 2 failures
+
+| reason | clusters | failures | largest clusters (failures) |
+|---|---|---|---|
+| k-2 (open) | 1 | 1 | ASSERT: w != N @ V3Width.cpp [] (1) |
+| k-1 (filed, https://example.invalid/1) | 1 | 1 | TIMEOUT [] (1) |
+
+## Rules

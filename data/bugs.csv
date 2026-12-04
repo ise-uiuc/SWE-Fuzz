@@ -1,0 +1,340 @@
+bug,program,repository,kind,stages,discarded_only,evidence,report,status
+1,LLVM,llvm/llvm-project,crash or ICE,RF+RTE+TTE,false,our report,https://github.com/llvm/llvm-project/issues/235911,confirmed
+2,LLVM,llvm/llvm-project,assertion only,RF+RTE+TTE,false,our report,https://github.com/llvm/llvm-project/issues/235912,fixed
+3,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+4,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/231985,fixed
+5,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+6,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+7,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+8,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+9,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/228829,fixed
+10,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+11,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+12,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+13,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+14,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+15,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/236300,confirmed
+16,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+17,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/235913,fixed
+18,LLVM,llvm/llvm-project,crash or ICE,TTE,true,our report,https://github.com/llvm/llvm-project/issues/236301,confirmed
+19,LLVM,llvm/llvm-project,crash or ICE,TTE,true,"latest, no upstream issue",,
+20,LLVM,llvm/llvm-project,assertion only,TTE,true,"latest, no upstream issue",,
+21,LLVM,llvm/llvm-project,wrong result,RF+RTE,false,"latest, no upstream issue",,
+22,LLVM,llvm/llvm-project,undecided,RF+RTE,false,our report,https://github.com/llvm/llvm-project/issues/232248,fixed
+23,LLVM,llvm/llvm-project,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+24,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/234056,fixed
+25,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+26,LLVM,llvm/llvm-project,hang,RTE,true,"latest, no upstream issue",,
+27,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+28,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+29,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+30,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+31,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+32,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+33,LLVM,llvm/llvm-project,wrong result,RTE,true,"latest, no upstream issue",,
+34,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+35,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+36,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+37,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+38,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+39,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+40,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+41,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+42,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+43,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/232251,confirmed
+44,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+45,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+46,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+47,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+48,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+49,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/233163,fixed
+50,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/233166,confirmed
+51,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+52,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+53,LLVM,llvm/llvm-project,wrong result,RTE,true,"latest, no upstream issue",,
+54,LLVM,llvm/llvm-project,wrong result,RTE,true,"latest, no upstream issue",,
+55,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+56,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+57,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+58,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+59,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+60,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+61,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+62,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+63,LLVM,llvm/llvm-project,crash or ICE,RTE,true,our report,https://github.com/llvm/llvm-project/issues/233165,fixed
+64,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+65,LLVM,llvm/llvm-project,crash or ICE,RF+RTE,false,our report,https://github.com/llvm/llvm-project/issues/230778,confirmed
+66,LLVM,llvm/llvm-project,wrong result,RTE,true,"latest, no upstream issue",,
+67,LLVM,llvm/llvm-project,sanitizer only,RF+RTE,false,"latest, no upstream issue",,
+68,LLVM,llvm/llvm-project,wrong result,RF+RTE,false,our report,https://github.com/llvm/llvm-project/issues/232281,fixed
+69,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+70,LLVM,llvm/llvm-project,assertion only,RTE,true,"latest, no upstream issue",,
+71,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+72,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+73,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+74,LLVM,llvm/llvm-project,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+75,LLVM,llvm/llvm-project,undecided,RTE,true,our report,https://github.com/llvm/llvm-project/issues/230807,pending
+76,LLVM,llvm/llvm-project,crash or ICE,RTE,true,"latest, no upstream issue",,
+77,LLVM,llvm/llvm-project,wrong result,RTE,true,our report,https://github.com/llvm/llvm-project/issues/233157,confirmed
+78,LLVM,llvm/llvm-project,wrong result,RTE,true,"latest, no upstream issue",,
+79,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/230367,fixed
+80,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/230703,fixed
+81,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/228828,fixed
+82,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/230366,confirmed
+83,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/230684,fixed
+84,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/230711,fixed
+85,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/230038,pending
+86,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/228830,confirmed
+87,LLVM,llvm/llvm-project,undecided,,,our report,https://github.com/llvm/llvm-project/issues/228915,confirmed
+88,PHP,php/php-src,wrong result,RF+RTE,false,"latest, no upstream issue",,
+89,PHP,php/php-src,assertion only,RF+RTE,false,"latest, no upstream issue",,
+90,PHP,php/php-src,crash or ICE,RTE+TTE,true,our report,https://github.com/php/php-src/issues/24390,fixed
+91,PHP,php/php-src,crash or ICE,RTE+TTE,true,our report,https://github.com/php/php-src/issues/24801,fixed
+92,PHP,php/php-src,crash or ICE,RTE+TTE,true,our report,https://github.com/php/php-src/issues/24337,fixed
+93,PHP,php/php-src,crash or ICE,RTE+TTE,true,our report,https://github.com/php/php-src/issues/24388,fixed
+94,PHP,php/php-src,crash or ICE,RF+RTE,false,our report,https://github.com/php/php-src/issues/24437,fixed
+95,PHP,php/php-src,assertion only,RF+RTE+TTE,false,our report,https://github.com/php/php-src/issues/24397,fixed
+96,PHP,php/php-src,crash or ICE,RF+RTE,false,our report,https://github.com/php/php-src/issues/24438,fixed
+97,PHP,php/php-src,assertion only,RTE,true,"latest, no upstream issue",,
+98,PHP,php/php-src,crash or ICE,RTE,true,"latest, no upstream issue",,
+99,PHP,php/php-src,wrong result,RTE,true,"latest, no upstream issue",,
+100,PHP,php/php-src,wrong result,RTE,true,"latest, no upstream issue",,
+101,PHP,php/php-src,hang,RTE+TTE,true,"latest, no upstream issue",,
+102,PHP,php/php-src,wrong result,TF+TTE,false,"latest, no upstream issue",,
+103,PHP,php/php-src,assertion only,RF+RTE+TF+TTE,false,our report,https://github.com/php/php-src/issues/24386,fixed
+104,PHP,php/php-src,wrong result,TF+TTE,false,"latest, no upstream issue",,
+105,PHP,php/php-src,crash or ICE,RTE+TTE,true,our report,https://github.com/php/php-src/issues/24389,fixed
+106,PHP,php/php-src,wrong result,RTE+TTE,true,our report,https://github.com/php/php-src/issues/24391,fixed
+107,PHP,php/php-src,hang,TTE,true,"latest, no upstream issue",,
+108,PHP,php/php-src,crash or ICE,TTE,true,"latest, no upstream issue",,
+109,PHP,php/php-src,assertion only,TTE,true,"latest, no upstream issue",,
+110,PHP,php/php-src,hang,TTE,true,our report,https://github.com/php/php-src/issues/25164,fixed
+111,PHP,php/php-src,crash or ICE,TTE,true,our report,https://github.com/php/php-src/issues/24988,fixed
+112,PHP,php/php-src,wrong result,RTE,true,our report,https://github.com/php/php-src/issues/24436,fixed
+113,PHP,php/php-src,wrong result,TTE,true,"latest, no upstream issue",,
+114,PHP,php/php-src,wrong result,TTE,true,"latest, no upstream issue",,
+115,PHP,php/php-src,wrong result,TTE,true,"latest, no upstream issue",,
+116,PHP,php/php-src,wrong result,TTE,true,"latest, no upstream issue",,
+117,PHP,php/php-src,hang,TTE,true,our report,https://github.com/php/php-src/issues/25165,fixed
+118,PHP,php/php-src,hang,TTE,true,"latest, no upstream issue",,
+119,PHP,php/php-src,hang,TTE,true,"latest, no upstream issue",,
+120,PHP,php/php-src,wrong result,TF+TTE,false,"latest, no upstream issue",,
+121,PHP,php/php-src,crash or ICE,TTE,true,"latest, no upstream issue",,
+122,PHP,php/php-src,crash or ICE,TTE,true,our report,https://github.com/php/php-src/issues/24398,fixed
+123,PHP,php/php-src,crash or ICE,TTE,true,our report,https://github.com/php/php-src/issues/24396,fixed
+124,PHP,php/php-src,crash or ICE,TTE,true,"latest, no upstream issue",,
+125,PHP,php/php-src,hang,TTE,true,"latest, no upstream issue",,
+126,PHP,php/php-src,crash or ICE,RF+RTE,false,our report,https://github.com/php/php-src/issues/24234,confirmed
+127,PHP,php/php-src,undecided,RTE,true,our report,https://github.com/php/php-src/issues/24218,fixed
+128,PHP,php/php-src,wrong result,RTE,true,our report,https://github.com/php/php-src/issues/25061,fixed
+129,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF,false,"latest, no upstream issue",,
+130,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+131,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+132,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,our report,https://github.com/steveicarus/iverilog/issues/1588,fixed
+133,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+134,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF,false,"latest, no upstream issue",,
+135,Icarus Verilog,steveicarus/iverilog,sanitizer only,RF+RTE,false,"latest, no upstream issue",,
+136,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF,false,"latest, no upstream issue",,
+137,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+138,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+139,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,our report,https://github.com/steveicarus/iverilog/issues/1585,confirmed
+140,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+141,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+142,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+143,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,our report,https://github.com/steveicarus/iverilog/issues/1617,fixed
+144,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+145,Icarus Verilog,steveicarus/iverilog,crash or ICE,RF,false,"latest, no upstream issue",,
+146,Icarus Verilog,steveicarus/iverilog,wrong result,RF,false,"latest, no upstream issue",,
+147,Icarus Verilog,steveicarus/iverilog,undecided,RF,false,"latest, no upstream issue",,
+148,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,our report,https://github.com/steveicarus/iverilog/issues/1587,confirmed
+149,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+150,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+151,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+152,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+153,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+154,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+155,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+156,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+157,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,our report,https://github.com/steveicarus/iverilog/issues/1617,fixed
+158,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,"latest, no upstream issue",,
+159,Icarus Verilog,steveicarus/iverilog,crash or ICE,RTE,true,our report,https://github.com/steveicarus/iverilog/issues/1618,fixed
+160,Binaryen,WebAssembly/binaryen,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+161,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+162,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+163,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+164,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+165,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,our report,https://github.com/webassembly/binaryen/issues/9245,fixed
+166,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+167,Binaryen,WebAssembly/binaryen,undecided,RTE,true,"latest, no upstream issue",,
+168,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+169,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+170,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+171,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+172,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+173,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+174,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+175,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+176,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+177,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,our report,https://github.com/webassembly/binaryen/issues/9244,fixed
+178,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+179,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+180,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+181,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+182,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+183,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,our report,https://github.com/webassembly/binaryen/issues/9243,fixed
+184,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+185,Binaryen,WebAssembly/binaryen,crash or ICE,RTE,true,"latest, no upstream issue",,
+186,OpenSSL,openssl/openssl,wrong result,RTE,true,"latest, no upstream issue",,
+187,OpenSSL,openssl/openssl,wrong result,RF,false,"latest, no upstream issue",,
+188,OpenSSL,openssl/openssl,undecided,RF,false,"latest, no upstream issue",,
+189,OpenSSL,openssl/openssl,wrong result,RF+RTE+TF+TTE,false,our report,https://github.com/openssl/openssl/issues/33236,fixed
+190,OpenSSL,openssl/openssl,hang,RF+TF,false,our report,https://github.com/openssl/openssl/issues/33493,confirmed
+191,OpenSSL,openssl/openssl,hang,TTE,true,"latest, no upstream issue",,
+192,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+193,OpenSSL,openssl/openssl,wrong result,TTE,true,our report,https://github.com/openssl/openssl/issues/33424,confirmed
+194,OpenSSL,openssl/openssl,sanitizer only,TTE,true,our report,private,pending
+195,OpenSSL,openssl/openssl,wrong result,RTE+TTE,true,our report,https://github.com/openssl/openssl/issues/33494,confirmed
+196,OpenSSL,openssl/openssl,sanitizer only,TTE,true,"latest, no upstream issue",,
+197,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+198,OpenSSL,openssl/openssl,wrong result,TTE,true,our report,https://github.com/openssl/openssl/issues/33495,fixed
+199,OpenSSL,openssl/openssl,wrong result,RF+TTE,false,"latest, no upstream issue",,
+200,OpenSSL,openssl/openssl,wrong result,RTE+TTE,true,our report,https://github.com/openssl/openssl/issues/33425,fixed
+201,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+202,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+203,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+204,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+205,OpenSSL,openssl/openssl,wrong result,TTE,true,"latest, no upstream issue",,
+206,OpenSSL,openssl/openssl,sanitizer only,TTE,true,"latest, no upstream issue",,
+207,OpenSSL,openssl/openssl,wrong result,RF,false,"latest, no upstream issue",,
+208,OpenSSL,openssl/openssl,wrong result,RF,false,"latest, no upstream issue",,
+209,OpenSSL,openssl/openssl,wrong result,RF,false,"latest, no upstream issue",,
+210,GCC,gcc-mirror/gcc,undecided,RF+RTE,false,"latest, no upstream issue",,
+211,GCC,gcc-mirror/gcc,crash or ICE,RTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127863,pending
+212,GCC,gcc-mirror/gcc,assertion only,RF+RTE,false,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128056,confirmed
+213,GCC,gcc-mirror/gcc,crash or ICE,RF+RTE+TF+TTE,false,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127978,fixed
+214,GCC,gcc-mirror/gcc,crash or ICE,RTE+TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127975,fixed
+215,GCC,gcc-mirror/gcc,crash or ICE,RTE+TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127978,fixed
+216,GCC,gcc-mirror/gcc,wrong result,RTE+TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128325,confirmed
+217,GCC,gcc-mirror/gcc,crash or ICE,RTE+TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128187,fixed
+218,GCC,gcc-mirror/gcc,assertion only,RTE+TTE,true,"latest, no upstream issue",,
+219,GCC,gcc-mirror/gcc,crash or ICE,TTE,true,"latest, no upstream issue",,
+220,GCC,gcc-mirror/gcc,assertion only,TTE,true,"latest, no upstream issue",,
+221,GCC,gcc-mirror/gcc,crash or ICE,TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128189,fixed
+222,GCC,gcc-mirror/gcc,crash or ICE,TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128225,fixed
+223,GCC,gcc-mirror/gcc,hang,TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128188,fixed
+224,GCC,gcc-mirror/gcc,assertion only,TTE,true,"latest, no upstream issue",,
+225,GCC,gcc-mirror/gcc,crash or ICE,TTE,true,"latest, no upstream issue",,
+226,GCC,gcc-mirror/gcc,crash or ICE,RTE+TTE,true,our report,https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128224,fixed
+227,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,"latest, no upstream issue",,
+228,ImageMagick,ImageMagick/ImageMagick,sanitizer only,RF+RTE+TTE,false,our report,https://github.com/imagemagick/imagemagick/issues/9068,fixed
+229,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,our report,https://github.com/imagemagick/imagemagick/issues/9077,fixed
+230,ImageMagick,ImageMagick/ImageMagick,crash or ICE,TTE,true,our report,https://github.com/imagemagick/imagemagick/issues/9069,fixed
+231,ImageMagick,ImageMagick/ImageMagick,wrong result,RTE+TTE,true,"latest, no upstream issue",,
+232,ImageMagick,ImageMagick/ImageMagick,crash or ICE,TTE,true,"latest, no upstream issue",,
+233,ImageMagick,ImageMagick/ImageMagick,hang,TTE,true,"latest, no upstream issue",,
+234,ImageMagick,ImageMagick/ImageMagick,sanitizer only,TTE,true,"latest, no upstream issue",,
+235,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,our report,https://github.com/imagemagick/imagemagick/issues/9008,fixed
+236,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,our report,https://github.com/imagemagick/imagemagick/issues/9049,fixed
+237,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,"latest, no upstream issue",,
+238,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,"latest, no upstream issue",,
+239,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,"latest, no upstream issue",,
+240,ImageMagick,ImageMagick/ImageMagick,wrong result,RF,false,our report,https://github.com/imagemagick/imagemagick/issues/9009,fixed
+241,ImageMagick,ImageMagick/ImageMagick,undecided,RF,false,"latest, no upstream issue",,
+242,ImageMagick,ImageMagick/ImageMagick,hang,RTE,true,our report,https://github.com/imagemagick/imagemagick/issues/9023,fixed
+243,CPython,python/cpython,assertion only,RF+RTE,false,"latest, no upstream issue",,
+244,CPython,python/cpython,wrong result,RF+RTE,false,"latest, no upstream issue",,
+245,CPython,python/cpython,wrong result,TF+TTE,false,"latest, no upstream issue",,
+246,CPython,python/cpython,assertion only,TF+TTE,false,"latest, no upstream issue",,
+247,CPython,python/cpython,assertion only,TF+TTE,false,"latest, no upstream issue",,
+248,CPython,python/cpython,hang,RTE+TTE,true,our report,https://github.com/python/cpython/issues/159652,fixed
+249,CPython,python/cpython,wrong result,TTE,true,"latest, no upstream issue",,
+250,CPython,python/cpython,hang,TTE,true,our report,https://github.com/python/cpython/issues/160788,confirmed
+251,CPython,python/cpython,wrong result,TTE,true,"latest, no upstream issue",,
+252,CPython,python/cpython,wrong result,RTE+TTE,true,"latest, no upstream issue",,
+253,CPython,python/cpython,crash or ICE,TTE,true,our report,https://github.com/python/cpython/issues/160789,confirmed
+254,CPython,python/cpython,assertion only,TTE,true,"latest, no upstream issue",,
+255,CPython,python/cpython,assertion only,TF,false,"latest, no upstream issue",,
+256,CPython,python/cpython,crash or ICE,TTE,true,"latest, no upstream issue",,
+257,CPython,python/cpython,assertion only,RF+RTE,false,"latest, no upstream issue",,
+258,Wireshark,wireshark/wireshark,sanitizer only,RF+RTE+TTE,false,"latest, no upstream issue",,
+259,Wireshark,wireshark/wireshark,sanitizer only,RTE+TTE,true,our report,https://gitlab.com/wireshark/wireshark/-/issues/21704,pending
+260,Wireshark,wireshark/wireshark,sanitizer only,RTE+TTE,true,our report,https://gitlab.com/wireshark/wireshark/-/issues/21703,fixed
+261,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,
+262,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,
+263,Wireshark,wireshark/wireshark,crash or ICE,TTE,true,our report,private,fixed
+264,Wireshark,wireshark/wireshark,sanitizer only,TTE,true,"latest, no upstream issue",,
+265,Wireshark,wireshark/wireshark,wrong result,TF+TTE,false,"latest, no upstream issue",,
+266,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,
+267,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,
+268,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,
+269,NVC,nickg/nvc,sanitizer only,RF+RTE,false,our report,https://github.com/nickg/nvc/issues/1691,fixed
+270,NVC,nickg/nvc,assertion only,RF+RTE,false,"latest, no upstream issue",,
+271,NVC,nickg/nvc,assertion only,RF+RTE,false,"latest, no upstream issue",,
+272,NVC,nickg/nvc,undecided,RF,false,"latest, no upstream issue",,
+273,NVC,nickg/nvc,undecided,RF,false,"latest, no upstream issue",,
+274,NVC,nickg/nvc,wrong result,RTE,true,"latest, no upstream issue",,
+275,NVC,nickg/nvc,sanitizer only,RTE,true,"latest, no upstream issue",,
+276,NVC,nickg/nvc,wrong result,RTE,true,"latest, no upstream issue",,
+277,NVC,nickg/nvc,wrong result,RTE,true,"latest, no upstream issue",,
+278,SPIRV-Tools,KhronosGroup/SPIRV-Tools,crash or ICE,RF+RTE,false,our report,https://github.com/khronosgroup/spirv-tools/issues/6964,fixed
+279,SPIRV-Tools,KhronosGroup/SPIRV-Tools,wrong result,RF+RTE,false,"latest, no upstream issue",,
+280,SPIRV-Tools,KhronosGroup/SPIRV-Tools,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+281,SPIRV-Tools,KhronosGroup/SPIRV-Tools,wrong result,RF+RTE,false,"latest, no upstream issue",,
+282,SPIRV-Tools,KhronosGroup/SPIRV-Tools,wrong result,RF+RTE,false,"latest, no upstream issue",,
+283,SPIRV-Tools,KhronosGroup/SPIRV-Tools,crash or ICE,RF+RTE,false,our report,https://github.com/khronosgroup/spirv-tools/issues/6969,fixed
+284,SPIRV-Tools,KhronosGroup/SPIRV-Tools,crash or ICE,RTE,true,"latest, no upstream issue",,
+285,SPIRV-Tools,KhronosGroup/SPIRV-Tools,crash or ICE,RTE,true,our report,https://github.com/khronosgroup/spirv-tools/issues/6970,fixed
+286,Verilator,verilator/verilator,wrong result,RF,false,"latest, no upstream issue",,
+287,Verilator,verilator/verilator,wrong result,RTE,true,"latest, no upstream issue",,
+288,Verilator,verilator/verilator,crash or ICE,RTE,true,"latest, no upstream issue",,
+289,Verilator,verilator/verilator,undecided,,,our report,https://github.com/verilator/verilator/issues/8613,fixed
+290,Verilator,verilator/verilator,undecided,,,our report,https://github.com/verilator/verilator/issues/8682,fixed
+291,Verilator,verilator/verilator,undecided,,,our report,https://github.com/verilator/verilator/issues/8612,fixed
+292,Verilator,verilator/verilator,undecided,,,our report,https://github.com/verilator/verilator/issues/8614,fixed
+293,radare2,radareorg/radare2,assertion only,RF+RTE,false,our report,https://github.com/radareorg/radare2/issues/27026,fixed
+294,radare2,radareorg/radare2,wrong result,RF+RTE,false,our report,https://github.com/radareorg/radare2/issues/27024,fixed
+295,radare2,radareorg/radare2,assertion only,RF+RTE,false,"latest, no upstream issue",,
+296,radare2,radareorg/radare2,assertion only,RF+RTE,false,our report,https://github.com/radareorg/radare2/issues/27096,fixed
+297,radare2,radareorg/radare2,sanitizer only,RF+RTE,false,our report,https://github.com/radareorg/radare2/issues/27025,fixed
+298,radare2,radareorg/radare2,wrong result,RF,false,"latest, no upstream issue",,
+299,GPAC,gpac/gpac,crash or ICE,RF+RTE,false,"latest, no upstream issue",,
+300,GPAC,gpac/gpac,crash or ICE,RF+RTE,false,our report,https://github.com/gpac/gpac/issues/3986,fixed
+301,GPAC,gpac/gpac,undecided,RTE,true,our report,https://github.com/gpac/gpac/issues/3987,fixed
+302,GPAC,gpac/gpac,undecided,RTE,true,our report,https://github.com/gpac/gpac/issues/3985,fixed
+303,GPAC,gpac/gpac,undecided,RTE,true,"latest, no upstream issue",,
+304,LibreDWG,LibreDWG/libredwg,sanitizer only,RF,false,our report,https://github.com/libredwg/libredwg/issues/1451,fixed
+305,LibreDWG,LibreDWG/libredwg,sanitizer only,RF+RTE,false,"latest, no upstream issue",,
+306,LibreDWG,LibreDWG/libredwg,wrong result,RF+RTE,false,our report,https://github.com/libredwg/libredwg/issues/1450,fixed
+307,LibreDWG,LibreDWG/libredwg,sanitizer only,RF+RTE,false,our report,https://github.com/libredwg/libredwg/issues/1452,fixed
+308,LibreDWG,LibreDWG/libredwg,wrong result,RF,false,"latest, no upstream issue",,
+309,Trealla Prolog,trealla-prolog/trealla-prolog,crash or ICE,RF+RTE,false,our report,https://github.com/trealla-prolog/trealla-prolog/issues/1171,fixed
+310,Trealla Prolog,trealla-prolog/trealla-prolog,sanitizer only,RF,false,our report,https://github.com/trealla-prolog/trealla-prolog/issues/1165,fixed
+311,Trealla Prolog,trealla-prolog/trealla-prolog,wrong result,RTE,true,our report,https://github.com/trealla-prolog/trealla-prolog/issues/1163,fixed
+312,Trealla Prolog,trealla-prolog/trealla-prolog,hang,RTE,true,our report,https://github.com/trealla-prolog/trealla-prolog/issues/1166,fixed
+313,Trealla Prolog,trealla-prolog/trealla-prolog,undecided,RTE,true,our report,https://github.com/trealla-prolog/trealla-prolog/issues/1164,fixed
+314,cvc5,cvc5/cvc5,wrong result,RF,false,our report,https://github.com/cvc5/cvc5/issues/13068,fixed
+315,cvc5,cvc5/cvc5,crash or ICE,RF+RTE,false,our report,https://github.com/cvc5/cvc5/issues/13090,pending
+316,cvc5,cvc5/cvc5,crash or ICE,RTE,true,our report,https://github.com/cvc5/cvc5/issues/13091,fixed
+317,cvc5,cvc5/cvc5,crash or ICE,RTE,true,"latest, no upstream issue",,
+318,Neovim,neovim/neovim,assertion only,RF+RTE,false,"latest, no upstream issue",,
+319,Neovim,neovim/neovim,sanitizer only,RF+RTE,false,our report,https://github.com/neovim/neovim/issues/42443,fixed
+320,Neovim,neovim/neovim,crash or ICE,RF+RTE,false,our report,https://github.com/neovim/neovim/issues/42436,confirmed
+321,Neovim,neovim/neovim,crash or ICE,RTE,true,our report,https://github.com/neovim/neovim/issues/42444,confirmed
+322,SQLite,sqlite/sqlite,assertion only,TF+TTE,false,our report,https://sqlite.org/bugs/forumpost/a1a7b150178f5f4b,fixed
+323,SQLite,sqlite/sqlite,assertion only,TF+TTE,false,our report,https://sqlite.org/bugs/forumpost/cdcb04475bb186a4,fixed
+324,SQLite,sqlite/sqlite,undecided,RF,false,"latest, no upstream issue",,
+325,SQLite,sqlite/sqlite,assertion only,TTE,true,our report,https://sqlite.org/bugs/forumpost/e0a4dd28b1f10f2c,fixed
+326,FFmpeg,FFmpeg/FFmpeg,sanitizer only,RF,false,"latest, no upstream issue",,
+327,FFmpeg,FFmpeg/FFmpeg,hang,RTE+TTE,true,our report,https://code.ffmpeg.org/ffmpeg/ffmpeg/issues/25626,fixed
+328,FFmpeg,FFmpeg/FFmpeg,wrong result,RTE,true,our report,https://code.ffmpeg.org/ffmpeg/ffmpeg/issues/25691,fixed
+329,jq,jqlang/jq,wrong result,RF,false,our report,https://github.com/jqlang/jq/issues/3668,fixed
+330,jq,jqlang/jq,wrong result,RF,false,our report,https://github.com/jqlang/jq/issues/3666,fixed
+331,jq,jqlang/jq,crash or ICE,RTE,true,our report,https://github.com/jqlang/jq/issues/3661,fixed
+332,Vim,vim/vim,crash or ICE,RTE,true,our report,private,confirmed
+333,Vim,vim/vim,crash or ICE,RTE,true,our report,https://github.com/vim/vim/issues/21531,fixed
+334,Vim,vim/vim,crash or ICE,RTE,true,our report,private,confirmed
+335,Csound,csound/csound,crash or ICE,RF+RTE,false,our report,https://github.com/csound/csound/issues/3414,fixed
+336,Csound,csound/csound,wrong result,RF,false,"latest, no upstream issue",,
+337,nginx,nginx/nginx,wrong result,RTE,true,our report,private,pending
+338,nginx,nginx/nginx,wrong result,TTE,true,"latest, no upstream issue",,
+339,GAP,gap-system/gap,sanitizer only,RF+RTE,false,our report,https://github.com/gap-system/gap/issues/6726,fixed

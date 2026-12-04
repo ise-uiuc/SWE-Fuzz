@@ -1,0 +1,176 @@
+{
+ "built_from": "the whole program's developer-test coverage (swefuzz setup whole sqlite, targets/whole/sqlite.conf)",
+ "rule": "functional: aim ~6.6k arms (the size of RQ1's planner module, which is one of these modules unchanged), range 3k-11k; shell.c is one indivisible 11.4k-arm file",
+ "total_arms": 52060,
+ "modules": [
+  {
+   "id": "sf01",
+   "name": "CLI shell (dot-commands and bundled extensions)",
+   "files": [
+    "shell.c"
+   ],
+   "n_files": 1,
+   "arms": 11378,
+   "developer_cov": 4360,
+   "slice": "the sqlite3 command-line shell: argument and dot-command parsing, output modes and formatting (.mode list/csv/json/box/table/markdown/qbox/insert/quote/line/column/html/tabs, .headers, .nullvalue, .width, .once/.output), .import of CSV/ASCII files, .dump/.schema/.fullschema/.tables/.indexes, .recover and .dbinfo, .archive (zip/sqlar via -A), .expert, .lint, .parameter, .session, .testctrl/.dbconfig/.limit/.filectrl, .eqp/.scanstats, .backup/.restore/.clone/.save/.open (--readonly, --deserialize, --hexdb, --zip, --append), and the bundled extension functions (sha3/sha3_query, decimal, base64/base85, ieee754, generate_series, regexp, readfile/writefile/lsdir, completion, uint collation, zipfile, sqlar), reached by sqlite3 with command-line options (-cmd, -batch, -bail, -csv, -json, -box, -header, -nullvalue, -separator, -readonly, -safe, -A) and dot-commands in scripts on stdin"
+  },
+  {
+   "id": "sf02",
+   "name": "Storage engine (B-tree, pager, WAL, OS layer)",
+   "files": [
+    "src/backup.c",
+    "src/bitvec.c",
+    "src/btmutex.c",
+    "src/btree.c",
+    "src/dbpage.c",
+    "src/dbstat.c",
+    "src/memdb.c",
+    "src/memjournal.c",
+    "src/os.c",
+    "src/os_unix.c",
+    "src/pager.c",
+    "src/pcache.c",
+    "src/pcache1.c",
+    "src/vacuum.c",
+    "src/wal.c"
+   ],
+   "n_files": 15,
+   "arms": 6842,
+   "developer_cov": 2374,
+   "slice": "the storage layer below the VDBE: B-tree page format, cell/overflow/freelist handling, balancing, integrity checking and auto/incremental vacuum (btree.c), the pager with rollback journals, locking, savepoints and the page cache (pager.c, pcache.c, pcache1.c, bitvec.c, memjournal.c), the write-ahead log with checkpoints (wal.c), the unix VFS (os_unix.c), the in-memory memdb VFS, online backup, VACUUM / VACUUM INTO, and the dbstat and sqlite_dbpage virtual tables, reached by sqlite3 on SQL scripts with PRAGMA journal_mode (DELETE/TRUNCATE/PERSIST/MEMORY/WAL/OFF), page_size, auto_vacuum, incremental_vacuum, cache_size, cache_spill, secure_delete, locking_mode, synchronous, temp_store, mmap_size, journal_size_limit, wal_checkpoint, wal_autocheckpoint, integrity_check, quick_check, page_count, freelist_count, with BEGIN/SAVEPOINT/ROLLBACK, large blobs and many-row tables, VACUUM, SELECT from dbstat and sqlite_dbpage, ATTACH of file and :memory: databases, .backup/.restore/.open --deserialize/--hexdb, and corrupted or hand-edited database files"
+  },
+  {
+   "id": "sf03",
+   "name": "Query planner (WHERE, SELECT, window functions)",
+   "files": [
+    "src/select.c",
+    "src/where.c",
+    "src/wherecode.c",
+    "src/whereexpr.c",
+    "src/window.c"
+   ],
+   "n_files": 5,
+   "arms": 6614,
+   "developer_cov": 2773,
+   "slice": "the SQLite query planner as reached by sqlite3 on SQL scripts: WHERE-clause term analysis (LIKE/BETWEEN/OR/IN, virtual-table constraints), index, skip-scan, automatic-index and join-order selection, loop code generation (where.c, wherecode.c, whereexpr.c), SELECT processing and rewriting (subquery flattening, WHERE push-down, compound selects, CTEs, DISTINCT/ORDER BY/GROUP BY, min/max) and window functions (window.c), steered by EXPLAIN QUERY PLAN, .eqp, .testctrl optimizations, ANALYZE and the planner PRAGMAs"
+  },
+  {
+   "id": "sf04",
+   "name": "Virtual tables: FTS3/FTS4 and R-tree",
+   "files": [
+    "ext/fts3/fts3.c",
+    "ext/fts3/fts3_aux.c",
+    "ext/fts3/fts3_expr.c",
+    "ext/fts3/fts3_hash.c",
+    "ext/fts3/fts3_porter.c",
+    "ext/fts3/fts3_snippet.c",
+    "ext/fts3/fts3_tokenize_vtab.c",
+    "ext/fts3/fts3_tokenizer.c",
+    "ext/fts3/fts3_tokenizer1.c",
+    "ext/fts3/fts3_unicode.c",
+    "ext/fts3/fts3_unicode2.c",
+    "ext/fts3/fts3_write.c",
+    "ext/rtree/rtree.c",
+    "src/vtab.c"
+   ],
+   "n_files": 14,
+   "arms": 6173,
+   "developer_cov": 191,
+   "slice": "the built-in virtual-table modules and their core: the FTS3/FTS4 full-text index (segment writing, incremental merge, MATCH query expressions with AND/OR/NOT/NEAR/phrases/prefix, snippet(), offsets(), matchinfo(), the simple, porter and unicode61 tokenizers, fts4aux and fts3tokenize, FTS4 options content=, contentless, languageid=, matchinfo=, prefix=, order=, compress=/uncompress=, notindexed=), the R-tree spatial index (rtree and rtree_i32, auxiliary columns, rtreecheck(), rtreenode(), rtreedepth()), and the virtual-table machinery in vtab.c (CREATE VIRTUAL TABLE, xBestIndex, shadow tables), reached by sqlite3 on SQL scripts with CREATE VIRTUAL TABLE ... USING fts3/fts4/fts4aux/fts3tokenize/rtree, INSERT INTO t(t) VALUES(optimize/rebuild/integrity-check/merge=X,Y/automerge=N), MATCH queries and range queries on R-tree columns"
+  },
+  {
+   "id": "sf05",
+   "name": "Virtual machine (VDBE), sorter and core API",
+   "files": [
+    "ext/misc/stmt.c",
+    "opcodes.c",
+    "src/fault.c",
+    "src/legacy.c",
+    "src/loadext.c",
+    "src/main.c",
+    "src/malloc.c",
+    "src/mem1.c",
+    "src/mutex.c",
+    "src/mutex_noop.c",
+    "src/mutex_unix.c",
+    "src/prepare.c",
+    "src/rowset.c",
+    "src/status.c",
+    "src/table.c",
+    "src/threads.c",
+    "src/vdbe.c",
+    "src/vdbeapi.c",
+    "src/vdbeaux.c",
+    "src/vdbeblob.c",
+    "src/vdbemem.c",
+    "src/vdbesort.c",
+    "src/vdbetrace.c",
+    "src/vdbevtab.c"
+   ],
+   "n_files": 24,
+   "arms": 6121,
+   "developer_cov": 2424,
+   "slice": "the bytecode virtual machine and the core library API: opcode execution, record encoding and decoding, type affinity and value conversion (vdbe.c, vdbemem.c), program assembly, EXPLAIN output and statement finalization (vdbeaux.c), the external merge sorter with multi-threaded sorting for large ORDER BY and CREATE INDEX (vdbesort.c, threads.c), RowSet, the public API and connection setup (main.c, prepare.c, vdbeapi.c, legacy.c, table.c), limits, db config, test controls, status, memory allocation, incremental blob I/O, extension loading, and the bytecode(), tables_used() and sqlite_stmt virtual tables, reached by sqlite3 on SQL scripts with EXPLAIN, PRAGMA threads, cache_size and soft_heap_limit, large sorts, .limit, .dbconfig, .testctrl, .stats, .timer, .trace, .scanstats, .load, SELECT from bytecode() / tables_used() / sqlite_stmt, and parameters bound with .parameter set"
+  },
+  {
+   "id": "sf06",
+   "name": "SQL front end: parser, name resolution, expressions, DML",
+   "files": [
+    "keywordhash.h",
+    "parse.c",
+    "parse.y",
+    "src/complete.c",
+    "src/delete.c",
+    "src/expr.c",
+    "src/hash.c",
+    "src/insert.c",
+    "src/resolve.c",
+    "src/sqliteInt.h",
+    "src/tokenize.c",
+    "src/update.c",
+    "src/upsert.c",
+    "src/walker.c"
+   ],
+   "n_files": 14,
+   "arms": 5687,
+   "developer_cov": 2722,
+   "slice": "the SQL front end and DML code generation: the tokenizer and keyword table, the LALR parser (parse.y, parse.c), statement completeness checks, name resolution of columns, aliases, ORDER BY terms and correlated subqueries (resolve.c, walker.c), expression code generation (CASE, IN, BETWEEN, CAST, COLLATE, affinity, constant folding, subqueries, row values, generated columns) in expr.c, and INSERT (including INSERT ... SELECT transfer optimization, DEFAULT VALUES, OR REPLACE/IGNORE/ABORT/FAIL/ROLLBACK, RETURNING), UPDATE (UPDATE FROM, ORDER BY/LIMIT), DELETE and UPSERT (ON CONFLICT DO UPDATE/DO NOTHING), reached by sqlite3 on SQL scripts with unusual syntax, quoting and literals (hex, blobs, double-quoted strings), malformed statements, row-value comparisons, constraint violations, STRICT tables and CHECK/NOT NULL/UNIQUE conflicts"
+  },
+  {
+   "id": "sf07",
+   "name": "Built-in SQL functions: core, date/time, printf, JSON",
+   "files": [
+    "src/callback.c",
+    "src/date.c",
+    "src/func.c",
+    "src/json.c",
+    "src/printf.c",
+    "src/random.c",
+    "src/utf.c",
+    "src/util.c"
+   ],
+   "n_files": 8,
+   "arms": 4737,
+   "developer_cov": 1262,
+   "slice": "the built-in SQL functions and their helpers: core scalar and aggregate functions (abs, round, substr, instr, replace, trim, hex/unhex, quote, char, unicode, unistr, soundex, like/glob with ESCAPE, concat_ws, format/printf, sum/total/avg/count/group_concat/string_agg, median/percentile, math functions, randomblob) in func.c, the date and time functions (date, time, datetime, julianday, unixepoch, strftime, timediff with modifiers like start of month, weekday N, localtime, utc, auto, subsec, +N days) in date.c, the printf engine (%d %f %e %g %s %q %Q %w %z %c with width, precision and flags) in printf.c, text/number conversion, UTF-8/UTF-16 handling (util.c, utf.c), collation and function lookup (callback.c), and the JSON1 and JSONB functions (json, jsonb, json_extract, ->, ->>, json_set/insert/replace/remove/patch, json_array/object, json_group_array/object, json_each, json_tree, json_valid, json_error_position, json_pretty), reached by sqlite3 on SQL scripts calling these functions with edge-case arguments (NULL, huge, negative, non-UTF-8 blobs, malformed JSON or JSON5, odd date strings), and PRAGMA encoding UTF-16"
+  },
+  {
+   "id": "sf08",
+   "name": "Schema, DDL, triggers, foreign keys and PRAGMAs",
+   "files": [
+    "src/alter.c",
+    "src/analyze.c",
+    "src/attach.c",
+    "src/auth.c",
+    "src/build.c",
+    "src/fkey.c",
+    "src/pragma.c",
+    "src/trigger.c"
+   ],
+   "n_files": 8,
+   "arms": 4508,
+   "developer_cov": 1445,
+   "slice": "schema definition and maintenance: CREATE/DROP TABLE, INDEX (partial, expression, UNIQUE), VIEW, STRICT and WITHOUT ROWID tables, generated columns, schema parsing (build.c), ALTER TABLE RENAME TO / RENAME COLUMN / ADD COLUMN / DROP COLUMN with view and trigger rewriting (alter.c), triggers (BEFORE/AFTER/INSTEAD OF, FOR EACH ROW, WHEN, RAISE), foreign keys (ON DELETE/UPDATE CASCADE/SET NULL/SET DEFAULT/RESTRICT, DEFERRABLE INITIALLY DEFERRED), ATTACH/DETACH, ANALYZE with sqlite_stat1/stat4, the authorizer, and the PRAGMA dispatcher (pragma.c), reached by sqlite3 on SQL scripts with DDL, PRAGMA foreign_keys, foreign_key_check, foreign_key_list, recursive_triggers, defer_foreign_keys, legacy_alter_table, table_info, table_xinfo, table_list, index_list, index_xinfo, schema_version, user_version, application_id, writable_schema, encoding, function_list, compile_options, optimize, analysis_limit, and .auth on, .schema, .fullschema"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+Write pytest tests that run `{{cli}}` the way a user runs it. The score is branch coverage of {{package}}; line coverage is secondary.
+
+{{slice_block}}
+
+- {{how_to_run}}
+- {{entry_rule}}
+- Every test must start the program through `run_cli` (or a subprocess of `run_cli.binary` / `{{cli}}`); tests that never start it are deleted after the round.
+- Write only under `{{agent_tests}}/`, in files named `test_*.py`. This is round {{counted_round}}: new tests go in `test_r{{round}}_*.py`; edit earlier files only to fix a failure.
+- {{conftest_rule}}
+- Tests only: the program's source, build and history are read-only, and the human test suite is not available.
+- Tests must be deterministic and self-contained: files under `tmp_path`, no sleeps, nothing outside the repository.
+- Assert exact values derived from the source or the format's specification (output, file contents, exit code plus a specific message); a test that cannot fail does not count.
+- `coverage-gaps` (on PATH, no arguments) measures the suite on disk and lists what it does not reach, per function, largest gaps first; the same text is saved to `{{agent_tests}}/coverage_gaps.txt`. Run it first and after each batch of tests; run `pytest {{agent_tests}} -q` and fix failures before each measurement.
+- {{gcov_tool}}
+- {{budget_rule}}
+- Stop when you have nothing more to add, with a one-paragraph summary: what you covered, and which gaps you judge unreachable through the program's interface and why.

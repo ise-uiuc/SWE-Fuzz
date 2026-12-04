@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper."
+title: "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers"
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/ise-uiuc/SWE-Fuzz"
+authors:
+  - family-names: "Nam"
+    given-names: "Doha"
+    affiliation: "University of Illinois Urbana-Champaign"
+  - family-names: "Yang"
+    given-names: "Yihan"
+    affiliation: "University of Illinois Urbana-Champaign"
+  - family-names: "Yang"
+    given-names: "Chenyuan"
+    affiliation: "University of Illinois Urbana-Champaign"
+  - family-names: "Zhang"
+    given-names: "Lingming"
+    affiliation: "University of Illinois Urbana-Champaign"
+  - family-names: "Lou"
+    given-names: "Yiling"
+    affiliation: "University of Illinois Urbana-Champaign"
+preferred-citation:
+  type: generic
+  title: "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers"
+  year: 2026
+  notes: "Artifact: https://github.com/ise-uiuc/SWE-Fuzz"
+  authors:
+    - family-names: "Nam"
+      given-names: "Doha"
+    - family-names: "Yang"
+      given-names: "Yihan"
+    - family-names: "Yang"
+      given-names: "Chenyuan"
+    - family-names: "Zhang"
+      given-names: "Lingming"
+    - family-names: "Lou"
+      given-names: "Yiling"

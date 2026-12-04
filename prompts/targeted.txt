@@ -1,0 +1,15 @@
+Make `{{cli}}` take specific branches with pytest tests that run it the way a user does. Target: `{{target_file}}`, {{target_where}}; only these branches count:
+{{target_list}}
+
+- {{arm_legend}}
+- {{how_to_run}}
+- {{entry_rule}}
+- Write tests only in `{{agent_tests}}/{{target_test_file}}`; every test must start the program through `run_cli` (or a subprocess of `run_cli.binary` / `{{cli}}`). Existing `{{agent_tests}}/test_*.py` hold input builders you may import.
+- `target-check` (on PATH, no arguments) runs that file and prints each target branch as taken / not yet.
+- {{gcov_tool}}
+- Assert something specific about the outcome; a test that cannot fail does not count.
+- Tests only: the program's source, build and history are read-only, and the human test suite is not available.
+- Take as many targets as you can. A branch that cannot be taken through the program's interface: append `{{target_file}}:LINE#n — <the check that prevents it>` to `{{agent_tests}}/{{reason_file}}`.
+- A branch you believe reachable but cannot manage in this session: append `{{target_file}}:LINE#n — unable: <what you tried and where it got stuck>` to the same file. Giving up is a legitimate answer; do not dress it up as impossibility.
+- {{budget_rule}}
+- Stop when every target is taken or recorded, with a one-paragraph summary.

@@ -1,0 +1,17 @@
+Write pytest tests that run `curl` the way a user runs it. The score is branch coverage of lib/urlapi.c lib/http.c lib/http1.c lib/http_chunks.c lib/http_digest.c lib/http_aws_sigv4.c lib/cookie.c lib/headers.c lib/altsvc.c lib/hsts.c lib/transfer.c; line coverage is secondary.
+
+Scope: only these files are scored: `lib/urlapi.c lib/http.c lib/http1.c lib/http_chunks.c lib/http_digest.c lib/http_aws_sigv4.c lib/cookie.c lib/headers.c lib/altsvc.c lib/hsts.c lib/transfer.c` — the curl URL, HTTP/1 and cookie code: URL parsing and normalisation (curl_url_set/get via the tool, --url-query, --path-as-is, globbing off), HTTP/1.x request building and response parsing (headers, -H, -X, --request-target, -d/-F/-T bodies, Expect: 100-continue, ranges, -z), chunked transfer-encoding, redirects (-L, --post30x, --max-redirs), Digest and AWS SigV4 auth (--digest, --anyauth, --aws-sigv4), the header API (-w %header{} / %{header_json}), and the cookie engine (-b, -c, -j, cookie files), Alt-Svc cache (--alt-svc) and HSTS cache (--hsts) with their file formats. Any command, option or input of the program that reaches them counts.
+
+- `run_cli(*args, stdin="", cwd=None, env=None, timeout=30)` spawns the program (`run_cli.binary`, also `curl` on PATH) with those arguments and returns `CliResult(exit_code, stdout, stderr)`; a timeout comes back as exit_code -1.
+- Every test must start the program through `run_cli` (or a subprocess of `run_cli.binary` / `curl`); tests that never start it are deleted after the round.
+- Write only under `agent_tests/sol-high/gcov/system/`, in files named `test_*.py`. This is round 1: new tests go in `test_r1_*.py`; edit earlier files only to fix a failure.
+- Tests only: the program's source, build and history are read-only, and the human test suite is not available.
+- Tests must be deterministic and self-contained: files under `tmp_path`, no sleeps, nothing outside the repository.
+- Assert exact values derived from the source or the format's specification (output, file contents, exit code plus a specific message); a test that cannot fail does not count.
+- `coverage-gaps` (on PATH, no arguments) measures the suite on disk and lists what it does not reach, per function, largest gaps first; the same text is saved to `agent_tests/sol-high/gcov/system/coverage_gaps.txt`. Run it first and after each batch of tests; run `pytest agent_tests/sol-high/gcov/system -q` and fix failures before each measurement.
+- `input-coverage run <command>` runs one command against the instrumented build — a single `curl` invocation on an input you wrote, or `pytest <file>` — and prints, per function of the scored files, how many lines and branches it executed; `input-coverage show <file> <from>-<to>` then prints those source lines marked executed or not, with each branch's taken / not-taken state. Use it to see where an input turns away before the branch you are aiming at; the plain `curl` on PATH stays the one your tests run.
+- This round ends after 100 tool calls or 2 hours, whichever comes first: tests on disk at that point count, a summary not yet written is lost.
+- You are told when 15 and 5 tool calls are left.
+- A command is stopped after 10 minutes.
+- It is round 1 of at most 20; the rounds stop early once the score gains less than 0.5 points in 2 rounds in a row.
+- Stop when you have nothing more to add, with a one-paragraph summary: what you covered, and which gaps you judge unreachable through the program's interface and why.

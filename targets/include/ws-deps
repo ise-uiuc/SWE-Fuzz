@@ -1,0 +1,29 @@
+#!/bin/bash
+# Installs the libraries wireshark-tls builds against (GLib, libgcrypt, c-ares, pcre2, libxml2, ...) from conda-forge into $PWD/.deps/env, once; needs the network.
+set -euo pipefail
+# WS_DEPS_DIR puts them elsewhere (a checking build may reject include dirs inside the source tree)
+D=${WS_DEPS_DIR:-$PWD/.deps}
+[ -f "$D/.done-3" ] && exit 0
+mkdir -p "$D/bin"
+D="$D" python3 - <<'PY'
+import io, os, tarfile, urllib.request
+data = urllib.request.urlopen("https://micro.mamba.pm/api/micromamba/linux-64/2.0.5", timeout=600).read()
+with tarfile.open(fileobj=io.BytesIO(data), mode="r:bz2") as t:
+    m = t.getmember("bin/micromamba")
+    m.name = "micromamba"
+    t.extract(m, os.environ["D"] + "/bin")
+PY
+[ -x "$D/bin/micromamba" ] || exit 1
+# required (CMakeLists REQUIRED): GLib, gthread, libgcrypt, c-ares, pcre2, libxml2, flex (LEX); the rest are optional
+# libraries the TLS/QUIC/HTTP2 dissectors use when present (nghttp2: HPACK, gnutls: TLS keys; nghttp3 and speexdsp are not on conda-forge under those names,
+# lz4/zstd/brotli/snappy: decompression), so the slice is reachable as in a distribution build
+op=create; [ -d "$D/env/conda-meta" ] && op=install
+# one retry: micromamba can abort on a glibc netlink error
+for try in 1 2; do
+  MAMBA_ROOT_PREFIX="$D/mamba" "$D/bin/micromamba" $op -y -q -p "$D/env" -c conda-forge --override-channels \
+    "glib>=2.54,<2.85" "libgcrypt>=1.8" "c-ares>=1.13" pcre2 zlib "libxml2>=2.9.7" libxml2-devel flex libnghttp2 gnutls \
+    lz4-c zstd brotli snappy && break
+  [ "$try" = 2 ] && exit 1
+  op=create; [ -d "$D/env/conda-meta" ] && op=install
+done
+touch "$D/.done-3"

@@ -1,0 +1,26 @@
+program,repository,domain,command,commit,code_lines,table1
+LLVM,llvm/llvm-project,compiler,"llc, opt",2c9a3d2870b263526d803b1ea6c5c98923a70d0f,2654342,yes
+PHP,php/php-src,interpreter,php,c65321c70f7de5f4a4f810f1d23112374d92d1a7,1745422,yes
+Icarus Verilog,steveicarus/iverilog,Verilog compiler,iverilog,bc0248e6a9300fa0cc5d9ecf970f03e47080c11b,183527,no
+Binaryen,WebAssembly/binaryen,WebAssembly compiler,wasm-opt,93d6e9de7e1d99be22a49b8952426906a65df397,211689,no
+OpenSSL,openssl/openssl,crypto library,openssl,6d76833d61fad07a171219d9cb1444bc37f88b8f,516470,yes
+GCC,gcc-mirror/gcc,compiler,cc1,f16aa1c29ef9fe49ef11f9735e8d01954dfb8b01,2763519,yes
+ImageMagick,ImageMagick/ImageMagick,image processing,magick,f7f52bdbde2032a36a3741c6f6fa79bcd6f5cc68,396004,yes
+CPython,python/cpython,interpreter,python,3646ea571f3d8290806a3029d555b179f8be1539,837230,yes
+Wireshark,wireshark/wireshark,packet analyzer,tshark,a8cb18eb8b3990c79d004382c114290b17b9abf4,5119414,yes
+NVC,nickg/nvc,VHDL compiler,nvc,a2df6eb06a6ca789e3fcef7b9f6b3f6b288818d3,156508,no
+SPIRV-Tools,KhronosGroup/SPIRV-Tools,shader compiler tools,spirv-opt,911d1eaf87fd7763b2365d7e339816fa31ec3f4b,152158,no
+Verilator,verilator/verilator,Verilog compiler,verilator,dc7ef9bdb19be801ab98303b2cf2162b10cb6b14,205406,no
+radare2,radareorg/radare2,reverse engineering,rabin2,391dc446b5f12000c9588bff162a45689463eff6,915382,no
+GPAC,gpac/gpac,multimedia framework,MP4Box,f9f542406c0b2f05839ea3527facc87ec439c9df,779433,no
+LibreDWG,LibreDWG/libredwg,CAD file library,dwgwrite,ee49c38f085407a1e0215c1f527f560ea24f0588,794841,no
+Trealla Prolog,trealla-prolog/trealla-prolog,Prolog interpreter,tpl,8fa6f4e986016fdfe0ad7c29a8560fba22868194,66897,no
+cvc5,cvc5/cvc5,SMT solver,cvc5,0b1059757863186c7b038a97fdc57e394f5c1c94,366763,no
+Neovim,neovim/neovim,text editor,nvim,a054b698c0b7c83e934a38df5c0021ae2cb444cc,281718,no
+SQLite,sqlite/sqlite,database,sqlite3,14913b9e281d8fad7ec6a3e76e3d59c411caa06e,302083,yes
+FFmpeg,FFmpeg/FFmpeg,media,ffmpeg,513df1ccdd8266cf32ab68403f7065718f91bf7b,1397056,yes
+jq,jqlang/jq,JSON processor,jq,fd25c3e720385919273b5b776486d84af9aa3914,34649,no
+Vim,vim/vim,text editor,vim,b2b47bdf9401c865780dd4c47b1dbafb0463c75a,465110,no
+Csound,csound/csound,audio language,csound,670248bf7b2d01c3ec287675d673c24c2ff44d77,253140,no
+nginx,nginx/nginx,web server,nginx,82f5fd93b99bc3e0fcdb7532ea181a36571d5407,184466,yes
+GAP,gap-system/gap,computer algebra,gap,f3761d644aaa83691902dfa32efa8596c19569b8,263801,no

@@ -1,0 +1,4 @@
+id	target	status	link	pattern	argv_regex	input_regex	note
+k-1	tool	filed	https://example.invalid/1	^TIMEOUT			timeouts are known
+k-2	tool	open		^ASSERT	-Wall		only with -Wall
+k-3	llvm	merged		CRASH			another target

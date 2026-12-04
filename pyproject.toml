@@ -1,0 +1,23 @@
+# Editable install only (`pip install -e .` from a clone): the package reads targets/, prompts/, docker/ and native/
+# beside it; `swefuzz` refuses to start without them.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swefuzz"
+version = "1.0.0"
+description = "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers"
+license = {text = "Apache-2.0"}
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+swefuzz = "swefuzz.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["swefuzz*"]
+
+[tool.setuptools.package-data]
+"swefuzz.agents" = ["kimi_prompt.mjs"]
