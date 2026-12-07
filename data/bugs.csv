@@ -257,7 +257,7 @@ bug,program,repository,kind,stages,discarded_only,evidence,report,status
 256,CPython,python/cpython,crash or ICE,TTE,true,"latest, no upstream issue",,
 257,CPython,python/cpython,assertion only,RF+RTE,false,"latest, no upstream issue",,
 258,Wireshark,wireshark/wireshark,sanitizer only,RF+RTE+TTE,false,"latest, no upstream issue",,
-259,Wireshark,wireshark/wireshark,sanitizer only,RTE+TTE,true,our report,https://gitlab.com/wireshark/wireshark/-/issues/21704,pending
+259,Wireshark,wireshark/wireshark,sanitizer only,RTE+TTE,true,our report,https://gitlab.com/wireshark/wireshark/-/issues/21704,fixed
 260,Wireshark,wireshark/wireshark,sanitizer only,RTE+TTE,true,our report,https://gitlab.com/wireshark/wireshark/-/issues/21703,fixed
 261,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,
 262,Wireshark,wireshark/wireshark,wrong result,TTE,true,"latest, no upstream issue",,

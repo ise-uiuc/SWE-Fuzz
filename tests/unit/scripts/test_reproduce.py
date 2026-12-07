@@ -24,7 +24,7 @@ TABLE4_SOL_TGT = "| SWE-Fuzz (Sol), + targeted | 80.5 | 82.4 | 98.8 | 80.6 | 78.
 TABLE6_ALL6 = "| All 6 | 2,525,120 | 164 | 47.3 | 40.4 | 51.8 | 65.5 |"
 TABLE6_FFMPEG = "| FFmpeg | 464,062 | 49 | 45.9 | 52.9 | 63.7 | 71.0 |"
 TABLE6_SQLITE = "| SQLite | 52,060 | 8 | 81.9 | 51.3 | 83.7 | 85.8 |"
-TABLE7_ALL25 = "| All 25 | | | 21,047k | 339 | 126 | 119 | 95 |"
+TABLE7_ALL25 = "| All 25 | | | 21,047k | 339 | 126 | 120 | 96 |"
 TABLE7_LLVM = "| **LLVM** | compiler | llc, opt | 2,654k | 87 | 26 | 24 | 14 |"
 
 
@@ -203,7 +203,7 @@ class ShippedTable7(unittest.TestCase):
                       "hang 17", r.stdout)
         self.assertIn("only in runs the agents discarded: 216 of the 339 bugs\n", r.stdout)
         self.assertIn("previously unknown: 339\n", r.stdout)
-        self.assertIn("reports: 126, confirmed 119, fixed 95, still open 7", r.stdout)
+        self.assertIn("reports: 126, confirmed 120, fixed 96, still open 6", r.stdout)
 
 
 if __name__ == "__main__":
